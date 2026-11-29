@@ -30,6 +30,16 @@ interface RenderResponse {
 
 const LINE_COUNTS = [8, 12, 14] as const;
 
+/** A Blob URL downloads reliably; a 20k-character data: URL does not in every browser. */
+function pdfBase64ToBlobUrl(base64: string): string {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index);
+  }
+  return URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+}
+
 const verdictStyles: Record<Verdict, string> = {
   FIT: "border-press-green text-press-green bg-press-green-soft",
   OVERFLOW: "border-vermilion text-vermilion bg-vermilion-soft",
@@ -81,11 +91,22 @@ export default function StudioClient({
   const [audit, setAudit] = useState<BudgetAuditView | null>(null);
   const [hyper, setHyper] = useState<{ valid: boolean; diagnostics: Diagnostic[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [pdf, setPdf] = useState<{ url: string; pageCount: number | null; label: string; ms: number } | null>(
-    null,
-  );
+  const [pdf, setPdf] = useState<{
+    url: string;
+    fileName: string;
+    pageCount: number | null;
+    label: string;
+    ms: number;
+  } | null>(null);
+  const pdfUrlRef = useRef<string | null>(null);
 
   const template = fixture === "broken" ? broken : paginated;
+
+  useEffect(() => {
+    return () => {
+      if (pdfUrlRef.current) URL.revokeObjectURL(pdfUrlRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -142,20 +163,25 @@ export default function StudioClient({
       if (!response.ok) {
         throw new Error([payload.error, payload.hint].filter(Boolean).join(" "));
       }
+
+      const base64 =
+        payload.pdfBase64 ??
+        (payload.downloadUrl.startsWith("data:") ? payload.downloadUrl.split(",")[1] : null);
+      if (!base64) throw new Error("Renderer returned no PDF bytes.");
+
+      const url = pdfBase64ToBlobUrl(base64);
+      if (pdfUrlRef.current) URL.revokeObjectURL(pdfUrlRef.current);
+      pdfUrlRef.current = url;
+
       setFixture(nextFixture);
-      const url =
-        target.id === payload.run.artifactId
-          ? payload.downloadUrl
-          : payload.downloadUrl.startsWith("data:")
-            ? payload.downloadUrl
-            : payload.downloadUrl;
       setPdf({
         url,
+        fileName: `invoice-${variant}-${lineCount}.pdf`,
         pageCount: payload.run.pageCount,
         label: payload.run.verified.label,
         ms: payload.run.durationMs,
       });
-      await runPreflightFor(target.id, nextFixture);
+      await runPreflightFor(target.id);
     } catch (cause) {
       setPdf(null);
       setError(
@@ -166,17 +192,21 @@ export default function StudioClient({
     }
   }
 
-  async function runPreflightFor(templateId: string, nextFixture: Fixture) {
-    const response = await fetch("/api/preflight", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ templateId, lineCount }),
-    });
-    if (!response.ok) return;
-    const payload = (await response.json()) as PreflightResponse;
-    setFixture(nextFixture);
-    setAudit(payload.audit);
-    setHyper(payload.hyper);
+  async function runPreflightFor(templateId: string) {
+    try {
+      const response = await fetch("/api/preflight", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ templateId, lineCount }),
+      });
+      if (!response.ok) return;
+      const payload = (await response.json()) as PreflightResponse;
+      setAudit(payload.audit);
+      setHyper(payload.hyper);
+    } catch {
+      // The PDF is already rendered. An advisory audit must not erase it or
+      // masquerade as a render failure ("Render failed: Load failed").
+    }
   }
 
   const disabled = busy !== null;
@@ -394,7 +424,7 @@ export default function StudioClient({
                   <p className="text-[0.78rem] text-ink-soft">{pdf.label}</p>
                   <a
                     href={pdf.url}
-                    download="paginate-studio.pdf"
+                    download={pdf.fileName}
                     className="min-h-11 rounded-sm border border-ink px-3 py-2 text-sm text-ink hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                   >
                     Download PDF
