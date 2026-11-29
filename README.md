@@ -2,34 +2,48 @@
 
 **Your invoice looks fine on screen. The PDF cuts off the total.**
 
+[Live demo](https://paginate-studio.vercel.app/) · [Source](https://github.com/orjinameh/Paginate-Studio) · [Full 27s recording](https://raw.githubusercontent.com/orjinameh/Paginate-Studio/main/docs/demo.mp4)
+
 Hyper Elements' own documentation says it outright: *"Content taller than its page is cut off."*
 ([PDF output docs](https://hyperelements.dev/docs/outputs/pdf)) An A4 invoice with twelve fixed-height
-line items is 84 pt × 12 = 1008 pt of rows plus a 62 pt masthead and a 24 pt footer, but a page only
-gives 761.89 pt once 40 pt margins are removed. The export clips the footer, the total, and the
+line items needs 84 pt × 12 = 1008 pt of rows plus a 62 pt masthead and a 24 pt footer, but a page
+offers only 761.89 pt once 40 pt margins are removed. The export clips the footer, the total and the
 payment terms — with no error, no warning, and a preview that looked perfect.
 
-Paginate Studio is a print-shop proof desk for that exact failure: it audits the invoice's **declared
+Paginate Studio is a print-shop proof desk for that exact failure. It audits the invoice's **declared
 geometry**, shows the cut, then renders the same invoice as a genuinely paginated Hyper Elements
 `<Document>`.
+
+## See it
+
+![Paginate Studio: preflight finds OVERFLOW, the as-authored PDF clips the footer, then pagination produces two clean pages](https://raw.githubusercontent.com/orjinameh/Paginate-Studio/main/docs/demo.gif)
+
+The loop above is generated from [`docs/demo.mp4`](https://raw.githubusercontent.com/orjinameh/Paginate-Studio/main/docs/demo.mp4), a 27-second browser recording of the real sequence. Still frames:
+
+- [Audit + two-page PDF](https://raw.githubusercontent.com/orjinameh/Paginate-Studio/main/docs/screenshot.png) — `1094 pt required / 761.89 pt usable` beside the paginated render.
+- [The clipped original](https://raw.githubusercontent.com/orjinameh/Paginate-Studio/main/docs/screenshot-overflow.png) — the same 12 rows before pagination, with the footer and total cut off.
+
+All three assets come from `/studio` with the line count left at **12**. Nothing is composited: the
+PDF in each frame is produced in-process by `renderPdf()`.
 
 ## What it does
 
 1. **Audit** — `required = 62 pt masthead + rows × 84 pt + 24 pt footer` against
-   `usable = 841.89 − 2 × 40 = 761.89 pt`. Verdict is `FIT`, `OVERFLOW`, or `UNKNOWN`.
+   `usable = 841.89 − 2 × 40 = 761.89 pt`. The verdict is `FIT`, `OVERFLOW` or `UNKNOWN`.
    Hyper Elements' own `document/overflow` diagnostic is shown verbatim and labelled an *estimate*.
-2. **Paginate** — one server action swaps the broken fixture for the paginated fixture and renders it:
-   a real `<PageBreak>` after row 8, a `continued` running head, and a `<PageFooter>` with
-   `<PageNumber>` / `<PageNumber total />` repeated on every page.
+2. **Paginate** — one render call swaps the broken fixture for the paginated fixture: a real
+   `<PageBreak>` after row 8, a `CONTINUED` running head, and a `<PageFooter>` with
+   `<PageNumber />` / `<PageNumber total />` repeated on every page.
 3. **Verify** — `renderPdf()` produces the file; the app reports the page count it parsed out of the
    PDF and prints `UNKNOWN` for anything it cannot verify. There is no unqualified PASS anywhere.
 
-Try it: `/` (the proof sheet), `/studio` (live audit + render), `/demo` (captured run, works with no
-database and no renderer).
+Routes: `/` (proof sheet), `/studio` (live audit + render), `/demo` (captured run, works with no
+database and no renderer). All three are live at [paginate-studio.vercel.app](https://paginate-studio.vercel.app/).
 
 ## How Hyper Elements is used
 
-The submitted artifact is `src/lib/hyper/templates.tsx` — one typed `<Document>` tree, not a wrapper
-around the library:
+The submitted artifact is [`src/lib/hyper/templates.tsx`](src/lib/hyper/templates.tsx) — one typed
+`<Document>` tree, not a wrapper around the library:
 
 | Hyper Elements feature | Where |
 |---|---|
@@ -42,8 +56,8 @@ around the library:
 | `renderPdf()` (`@hyper-elements/react/pdf`) | `/api/render` — Node runtime, bundled font bytes |
 | `hyper-elements check` | `npm run check:templates` |
 
-`renderPdf()` receives the font it needs as bytes (`src/lib/fonts.ts`, generated from
-`public/fonts/Geist-Regular.ttf`), because the PDF renderer loads no fonts itself.
+`renderPdf()` receives its font as bytes (`src/lib/fonts.ts`, generated from
+`public/fonts/Geist-Regular.ttf`) because the PDF renderer loads no fonts itself.
 
 ## Stack
 
@@ -52,11 +66,11 @@ Next.js (App Router) · TypeScript (strict) · MongoDB · Tailwind CSS v4 · ani
 - **Routes**: `/api/preflight` (audit), `/api/render` (PDF), `/api/artifacts/[id]` (streams stored
   bytes), `/api/health` (Mongo probe).
 - **MongoDB** collections: `templates`, `budgetAudits`, `renderRuns`, `artifacts`. Every write is
-  best-effort and reports `persisted: false` when the database is not reachable — the app then reads
+  best-effort and reports `persisted: false` when the database is unreachable — the app then reads
   the bundled fixtures in `data/seed.json` and says so in the UI.
 - **No API keys.** Nothing external is called; rendering happens in-process.
 
-## Run it
+## Run it locally
 
 ```bash
 npm install
@@ -72,13 +86,14 @@ npm run seed           # writes the two fixtures
 npm run setup-indexes  # unique slug + TTL indexes
 ```
 
-Checks:
+Checks — the same ones used before submission:
 
 ```bash
-npm run typecheck
-npm run build
-npm run check:templates   # hyper-elements check on the submitted template
+npm run verify         # typecheck + production build + hyper-elements check
+npm test               # declared-geometry budget tests
 ```
+
+`hyper-elements check src/lib/hyper/templates.tsx` reports 0 errors and 0 warnings.
 
 ## Reproducing the proof
 
@@ -88,32 +103,18 @@ npm run check:templates   # hyper-elements check on the submitted template
 | `invoice_broken` | 8 | 758 pt | 761.89 pt | FIT |
 | `invoice_paginated` | 12 | 758 pt (p1) / 480 pt (p2) | 761.89 pt | FIT, 2 pages |
 
-The broken render is the clipped one on purpose: applying pagination is what produces the clean
-two-page file whose footer carries the total.
+The broken render is clipped on purpose: applying pagination is what produces the clean two-page
+file whose footer carries the total.
 
 ## Honest limits
 
 - **No measured renderer boxes.** Hyper Elements does not measure text; this app audits declared
   geometry only and never claims otherwise.
 - **No glyph coverage.** Font coverage, tofu boxes and the 1 GB image-render cliff are a different
-  problem and are out of scope (see `out/08_build_plan.md` cut list).
+  problem and are out of scope for this submission.
 - **Bundled fixtures only.** Custom uploads, arbitrary page sizes and generic auto-splitting are not
   implemented; the split point comes from the same arithmetic the audit reports.
 
-## Screenshot and recording
+---
 
-![Paginate Studio: the audit panel showing OVERFLOW at 1094 pt alongside the two-page rendered PDF](docs/screenshot.png)
-
-The other half of the proof — the same 12 rows rendered **as authored**, before pagination — is in
-[`docs/screenshot-overflow.png`](docs/screenshot-overflow.png): the declared-geometry audit reads
-`1094 pt required / 761.89 pt usable → OVERFLOW` and the PDF visibly loses the footer and total.
-[`docs/demo.mp4`](docs/demo.mp4) is a 27-second recording of the full sequence (preflight → clipped
-render → paginated render).
-
-Captured from `/studio` with the line count left at **12**. To reproduce: `npm run dev`, open
-`/studio`, click **Run preflight**, then **Render this page** for the cut version or **Apply
-pagination** for the two-page version. The PDF is rendered in-process by Hyper Elements; the
-screenshots and video were captured from the real browser page, not composited.
-
-
-Built for the Hyper Elements Template Challenge (#HyperElementsTemplate).
+Built for the Hyper Elements Template Challenge · #HyperElementsTemplate
