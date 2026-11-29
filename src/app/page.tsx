@@ -48,7 +48,7 @@ export default function Home() {
           </div>
           <dl
             data-rise
-            className="grid grid-cols-3 gap-3 border-t border-rule pt-4 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-faint"
+            className="grid grid-cols-1 gap-3 border-t border-rule pt-4 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-faint sm:grid-cols-3"
           >
             <div>
               <dt>page</dt>
@@ -67,14 +67,14 @@ export default function Home() {
           </dl>
         </div>
 
-        <div data-rise className="relative grid grid-cols-2 gap-4">
-          <div className="rotate-[-1.5deg]">
+        <div data-rise className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-4">
+          <div className="rotate-[-0.75deg] sm:rotate-[-1.5deg]">
             <PaperPreview template={broken} lineCount={12} label="before · 12 rows, one page" />
           </div>
-          <div className="mt-8 rotate-[1deg]">
+          <div className="rotate-[0.5deg] sm:mt-8 sm:rotate-[1deg]">
             <PaperPreview template={paginated} lineCount={8} label="after · split by PageBreak" />
           </div>
-          <p className="col-span-2 mt-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink-faint">
+          <p className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink-faint sm:col-span-2">
             declared geometry · {overflowPercent(audit)}% of the safe area on the broken page
           </p>
         </div>

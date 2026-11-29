@@ -110,44 +110,46 @@ export default function DemoPage() {
 
       <section className="rounded-md border border-rule bg-paper-raised p-4">
         <h2 className="font-display text-lg font-semibold">Audit arithmetic</h2>
-        <table className="mt-3 w-full border-collapse text-left font-mono text-[0.78rem]">
-          <thead>
-            <tr className="text-ink-faint">
-              <th className="border-b border-rule py-1 pr-3 font-normal uppercase tracking-[0.12em]">
-                variant
-              </th>
-              <th className="border-b border-rule py-1 pr-3 font-normal uppercase tracking-[0.12em]">
-                pages
-              </th>
-              <th className="border-b border-rule py-1 pr-3 font-normal uppercase tracking-[0.12em]">
-                required
-              </th>
-              <th className="border-b border-rule py-1 font-normal uppercase tracking-[0.12em]">
-                verdict
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {[before, after].map((result) => (
-              <tr key={result.variant}>
-                <td className="border-b border-rule/60 py-1 pr-3">{result.variant}</td>
-                <td className="border-b border-rule/60 py-1 pr-3 tabular-nums">
-                  {result.pages.map((page) => `${page.rows}`).join(" + ")}
-                </td>
-                <td className="border-b border-rule/60 py-1 pr-3 tabular-nums">
-                  {result.requiredHeightPt} pt
-                </td>
-                <td
-                  className={`border-b border-rule/60 py-1 ${
-                    result.verdict === "FIT" ? "text-press-green" : "text-vermilion"
-                  }`}
-                >
-                  {result.verdict}
-                </td>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[30rem] border-collapse text-left font-mono text-[0.78rem]">
+            <thead>
+              <tr className="text-ink-faint">
+                <th className="border-b border-rule py-1 pr-3 font-normal uppercase tracking-[0.12em]">
+                  variant
+                </th>
+                <th className="border-b border-rule py-1 pr-3 font-normal uppercase tracking-[0.12em]">
+                  pages
+                </th>
+                <th className="border-b border-rule py-1 pr-3 font-normal uppercase tracking-[0.12em]">
+                  required
+                </th>
+                <th className="border-b border-rule py-1 font-normal uppercase tracking-[0.12em]">
+                  verdict
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {[before, after].map((result) => (
+                <tr key={result.variant}>
+                  <td className="border-b border-rule/60 py-1 pr-3">{result.variant}</td>
+                  <td className="border-b border-rule/60 py-1 pr-3 tabular-nums">
+                    {result.pages.map((page) => `${page.rows}`).join(" + ")}
+                  </td>
+                  <td className="border-b border-rule/60 py-1 pr-3 tabular-nums">
+                    {result.requiredHeightPt} pt
+                  </td>
+                  <td
+                    className={`border-b border-rule/60 py-1 ${
+                      result.verdict === "FIT" ? "text-press-green" : "text-vermilion"
+                    }`}
+                  >
+                    {result.verdict}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <p className="mt-3 text-[0.78rem] text-ink-faint">
           Budget arithmetic on declared geometry. Hyper Elements does not measure text, so no
           renderer-measured boxes are claimed anywhere in this app.

@@ -15,7 +15,8 @@ export interface PaperPreviewProps {
 /**
  * The sheet on screen. Every measurement is a percentage of the A4 page taken
  * from the fixture's own declared geometry, so what you see is the same budget
- * the audit does arithmetic on — it is not a second renderer.
+ * the audit does arithmetic on — it is not a second renderer. Type is sized in
+ * container query units so the invoice stays legible when the sheet is narrow.
  */
 export default function PaperPreview({
   template,
@@ -36,19 +37,19 @@ export default function PaperPreview({
   return (
     <figure className="flex flex-col gap-2">
       <div
-        className="relative overflow-hidden rounded-sm border border-rule bg-paper-raised shadow-[var(--shadow-level-3)]"
+        className="paper-sheet relative overflow-hidden rounded-sm border border-rule bg-paper-raised shadow-[var(--shadow-level-3)]"
         style={{ aspectRatio: `${page.widthPt} / ${page.heightPt}` }}
         aria-label={label ? `A4 page preview: ${label}` : "A4 page preview"}
         role="img"
       >
         <div
-          className="absolute left-0 right-0 flex items-baseline justify-between"
+          className="absolute left-0 right-0 flex items-baseline justify-between gap-2"
           style={{ top: pct(page.marginPt), paddingInline: pct(page.marginPt) }}
         >
-          <span className="text-[0.55rem] font-semibold tracking-[0.18em] text-vermilion">
+          <span className="text-[3.6cqw] font-semibold leading-tight tracking-[0.18em] text-vermilion">
             {template.header.brand}
           </span>
-          <span className="font-mono text-[0.5rem] tracking-[0.12em] text-ink-faint">
+          <span className="font-mono text-[3.2cqw] leading-tight tracking-[0.12em] text-ink-faint">
             ISSUED 20 NOV 2026
           </span>
         </div>
@@ -56,11 +57,11 @@ export default function PaperPreview({
           className="absolute left-0 right-0"
           style={{ top: pct(page.marginPt + 18), paddingInline: pct(page.marginPt) }}
         >
-          <p className="font-display text-[0.95rem] leading-none text-ink">
+          <p className="font-display text-[5.4cqw] leading-none text-ink">
             Invoice {template.header.invoiceNo}
           </p>
           <div className="mt-1 border-t-2 border-ink" />
-          <div className="mt-1 flex justify-between font-mono text-[0.45rem] uppercase tracking-[0.16em] text-ink-faint">
+          <div className="mt-1 flex justify-between font-mono text-[3cqw] uppercase leading-tight tracking-[0.16em] text-ink-faint">
             <span className="w-[62%]">Description</span>
             <span className="w-[14%]">Qty</span>
             <span className="w-[24%] text-right">Amount</span>
@@ -79,12 +80,14 @@ export default function PaperPreview({
                 paddingInline: pct(page.marginPt),
               }}
             >
-              <div className="w-[62%]">
-                <p className="truncate text-[0.55rem] font-medium text-ink">{row.label}</p>
-                <p className="font-mono text-[0.45rem] tracking-[0.08em] text-ink-faint">{row.sku}</p>
+              <div className="w-[62%] min-w-0">
+                <p className="truncate text-[3.4cqw] font-medium leading-tight text-ink">{row.label}</p>
+                <p className="font-mono text-[2.9cqw] leading-tight tracking-[0.08em] text-ink-faint">
+                  {row.sku}
+                </p>
               </div>
-              <p className="w-[14%] font-mono text-[0.5rem] text-ink-soft">{row.qty}</p>
-              <p className="w-[24%] text-right font-mono text-[0.5rem] text-ink">
+              <p className="w-[14%] font-mono text-[3.1cqw] leading-tight text-ink-soft">{row.qty}</p>
+              <p className="w-[24%] text-right font-mono text-[3.1cqw] leading-tight text-ink">
                 {money(row.amountCents)}
               </p>
             </div>
@@ -95,15 +98,15 @@ export default function PaperPreview({
           className="absolute left-0 right-0"
           style={{ top: pct(footerTop), paddingInline: pct(page.marginPt) }}
         >
-          <div className="flex items-center justify-between border-t border-ink pt-1">
-            <span className="text-[0.5rem] font-semibold tracking-[0.14em] text-press-green">
+          <div className="flex items-center justify-between gap-2 border-t border-ink pt-1">
+            <span className="truncate text-[3.2cqw] font-semibold tracking-[0.14em] text-press-green">
               TOTAL {money(subtotal)}
             </span>
-            <span className="font-mono text-[0.45rem] tracking-[0.1em] text-ink-faint">
+            <span className="shrink-0 font-mono text-[2.9cqw] tracking-[0.1em] text-ink-faint">
               PAGE 1 OF 1
             </span>
           </div>
-          <p className="mt-0.5 text-[0.42rem] text-ink-faint">{template.footer.text}</p>
+          <p className="mt-0.5 truncate text-[2.7cqw] text-ink-faint">{template.footer.text}</p>
         </div>
 
         {showCutLine ? (
@@ -111,7 +114,7 @@ export default function PaperPreview({
             className="absolute left-0 right-0 border-t border-dashed border-vermilion/70"
             style={{ top: pct(page.heightPt - page.marginPt) }}
           >
-            <span className="absolute right-1 -top-2 bg-paper-raised px-1 font-mono text-[0.4rem] uppercase tracking-[0.16em] text-vermilion">
+            <span className="absolute right-1 -top-2 bg-paper-raised px-1 font-mono text-[2.8cqw] uppercase tracking-[0.16em] text-vermilion">
               safe area
             </span>
           </div>

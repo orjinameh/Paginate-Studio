@@ -141,6 +141,11 @@
     background-image: radial-gradient(rgb(26 33 31 / 4%) 0.5px, transparent 0.5px);
     background-size: 5px 5px;
   }
+
+  /* The A4 sheet scales its type with its own width (see PaperPreview). */
+  .paper-sheet {
+    container-type: inline-size;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

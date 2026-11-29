@@ -13,15 +13,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className="h-full antialiased">
       <body className="grain flex min-h-full flex-col bg-paper text-ink">
         <header className="border-b border-rule bg-paper-raised/80">
-          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-8">
             <Link href="/" className="group flex items-baseline gap-2 no-underline">
               <span className="font-display text-xl font-semibold tracking-tight">Paginate</span>
               <span className="text-xs font-medium uppercase tracking-[0.22em] text-vermilion">Studio</span>
             </Link>
-            <nav aria-label="Main navigation" className="flex items-center gap-1 text-sm">
-              <Link href="/" className="rounded-sm px-3 py-2 text-ink-soft hover:bg-paper hover:text-ink">Proof</Link>
-              <Link href="/studio" className="rounded-sm px-3 py-2 text-ink-soft hover:bg-paper hover:text-ink">Studio</Link>
-              <Link href="/demo" className="rounded-sm px-3 py-2 text-ink-soft hover:bg-paper hover:text-ink">Captured run</Link>
+            <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-0.5 text-xs sm:gap-1 sm:text-sm">
+              <Link href="/" className="rounded-sm px-2 py-2 text-ink-soft hover:bg-paper hover:text-ink sm:px-3">Proof</Link>
+              <Link href="/studio" className="rounded-sm px-2 py-2 text-ink-soft hover:bg-paper hover:text-ink sm:px-3">Studio</Link>
+              <Link href="/demo" className="rounded-sm px-2 py-2 text-ink-soft hover:bg-paper hover:text-ink sm:px-3">Captured run</Link>
             </nav>
           </div>
         </header>
