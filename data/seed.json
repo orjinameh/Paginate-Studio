@@ -1,0 +1,95 @@
+{
+  "templates": [
+    {
+      "_id": "66f1a0000000000000000001",
+      "slug": "invoice_broken",
+      "kind": "invoice_broken",
+      "page": {
+        "format": "A4",
+        "widthPt": 595.28,
+        "heightPt": 841.89,
+        "marginPt": 40,
+        "safeBottomPt": 801.89
+      },
+      "lineItems": [
+        { "sku": "NS-118", "label": "Studio chair, ash", "qty": 2, "amountCents": 148000, "rowHeightPt": 84 },
+        { "sku": "NS-204", "label": "Oak drafting table", "qty": 1, "amountCents": 219000, "rowHeightPt": 84 },
+        { "sku": "NS-091", "label": "Linen keyboard mat", "qty": 4, "amountCents": 31200, "rowHeightPt": 84 },
+        { "sku": "NS-330", "label": "Task lamp, brass", "qty": 2, "amountCents": 96000, "rowHeightPt": 84 },
+        { "sku": "NS-412", "label": "Wool felt desk pad", "qty": 3, "amountCents": 58500, "rowHeightPt": 84 },
+        { "sku": "NS-087", "label": "Ceramic pen cup", "qty": 6, "amountCents": 23400, "rowHeightPt": 84 },
+        { "sku": "NS-265", "label": "Archive box, set of 3", "qty": 2, "amountCents": 44800, "rowHeightPt": 84 },
+        { "sku": "NS-519", "label": "Cork floor mat", "qty": 1, "amountCents": 86000, "rowHeightPt": 84 },
+        { "sku": "NS-142", "label": "Desk clock, walnut", "qty": 2, "amountCents": 72000, "rowHeightPt": 84 },
+        { "sku": "NS-377", "label": "Canvas tool roll", "qty": 3, "amountCents": 41400, "rowHeightPt": 84 },
+        { "sku": "NS-228", "label": "Brass bookends", "qty": 4, "amountCents": 51600, "rowHeightPt": 84 },
+        { "sku": "NS-604", "label": "Linen apron", "qty": 2, "amountCents": 39800, "rowHeightPt": 84 },
+        { "sku": "NS-451", "label": "Sketchbook, A3", "qty": 5, "amountCents": 62500, "rowHeightPt": 84 },
+        { "sku": "NS-093", "label": "Ink bottle, sepia", "qty": 8, "amountCents": 24800, "rowHeightPt": 84 }
+      ],
+      "header": { "brand": "NORTH / SOUTH STUDIO", "invoiceNo": "NS-2705" },
+      "footer": { "text": "Payment due in 30 days · hello@northsouth.studio" },
+      "breaks": [],
+      "fontStack": ["Geist"],
+      "createdAt": "2026-11-20T09:00:00.000Z",
+      "updatedAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "_id": "66f1a0000000000000000002",
+      "slug": "invoice_paginated",
+      "kind": "invoice_paginated",
+      "page": {
+        "format": "A4",
+        "widthPt": 595.28,
+        "heightPt": 841.89,
+        "marginPt": 40,
+        "safeBottomPt": 801.89
+      },
+      "lineItems": [
+        { "sku": "NS-118", "label": "Studio chair, ash", "qty": 2, "amountCents": 148000, "rowHeightPt": 84 },
+        { "sku": "NS-204", "label": "Oak drafting table", "qty": 1, "amountCents": 219000, "rowHeightPt": 84 },
+        { "sku": "NS-091", "label": "Linen keyboard mat", "qty": 4, "amountCents": 31200, "rowHeightPt": 84 },
+        { "sku": "NS-330", "label": "Task lamp, brass", "qty": 2, "amountCents": 96000, "rowHeightPt": 84 },
+        { "sku": "NS-412", "label": "Wool felt desk pad", "qty": 3, "amountCents": 58500, "rowHeightPt": 84 },
+        { "sku": "NS-087", "label": "Ceramic pen cup", "qty": 6, "amountCents": 23400, "rowHeightPt": 84 },
+        { "sku": "NS-265", "label": "Archive box, set of 3", "qty": 2, "amountCents": 44800, "rowHeightPt": 84 },
+        { "sku": "NS-519", "label": "Cork floor mat", "qty": 1, "amountCents": 86000, "rowHeightPt": 84 },
+        { "sku": "NS-142", "label": "Desk clock, walnut", "qty": 2, "amountCents": 72000, "rowHeightPt": 84 },
+        { "sku": "NS-377", "label": "Canvas tool roll", "qty": 3, "amountCents": 41400, "rowHeightPt": 84 },
+        { "sku": "NS-228", "label": "Brass bookends", "qty": 4, "amountCents": 51600, "rowHeightPt": 84 },
+        { "sku": "NS-604", "label": "Linen apron", "qty": 2, "amountCents": 39800, "rowHeightPt": 84 },
+        { "sku": "NS-451", "label": "Sketchbook, A3", "qty": 5, "amountCents": 62500, "rowHeightPt": 84 },
+        { "sku": "NS-093", "label": "Ink bottle, sepia", "qty": 8, "amountCents": 24800, "rowHeightPt": 84 }
+      ],
+      "header": { "brand": "NORTH / SOUTH STUDIO", "invoiceNo": "NS-2705" },
+      "footer": { "text": "Payment due in 30 days · hello@northsouth.studio" },
+      "breaks": [{ "afterLine": 8 }],
+      "fontStack": ["Geist"],
+      "createdAt": "2026-11-20T09:00:00.000Z",
+      "updatedAt": "2026-11-20T09:00:00.000Z"
+    }
+  ],
+  "cannedAudit": {
+    "templateId": "66f1a0000000000000000001",
+    "lineCount": 12,
+    "variant": "before",
+    "assumedRowHeightPt": 84,
+    "usableHeightPt": 761.89,
+    "requiredHeightPt": 1110,
+    "verdict": "OVERFLOW",
+    "diagnostics": [
+      {
+        "code": "document/overflow",
+        "severity": "warning",
+        "message": "Page 1's content (split it with a PageBreak, or into pages) looks about 145% as tall as its room (an estimate: text isn't measured yet). What doesn't fit is cut off"
+      }
+    ]
+  },
+  "captured": {
+    "beforePdf": "/fixtures/before.pdf",
+    "afterPdf": "/fixtures/after.pdf",
+    "beforePng": "/fixtures/before.png",
+    "afterPng": "/fixtures/after.png",
+    "capturedAt": "2026-11-29T11:30:00.000Z"
+  }
+}

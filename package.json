@@ -1,0 +1,41 @@
+{
+  "name": "project",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run build && npm run check:templates",
+    "seed": "tsx scripts/seed.ts",
+    "setup-indexes": "tsx scripts/setup-indexes.ts",
+    "embed:font": "node scripts/embed-font.mjs",
+    "check:templates": "hyper-elements check src/lib/hyper/templates.tsx",
+    "test": "node --test scripts/budget.test.mjs"
+  },
+  "dependencies": {
+    "@hyper-elements/react": "^0.5.2",
+    "@react-pdf/renderer": "^4.9.2",
+    "animejs": "^4.5.0",
+    "mongodb": "^7.9.1",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@hyper-elements/cli": "^0.3.3",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}

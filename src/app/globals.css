@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* Paginate Studio — print-shop proof desk tokens. One source of truth. */
+:root {
+  --paper: #f5f1e8;
+  --paper-raised: #fffcf5;
+  --ink: #1a211f;
+  --ink-soft: #4f5b56;
+  --ink-faint: #89938d;
+  --rule: #d8d2c4;
+  --vermilion: #c14a2b;
+  --vermilion-soft: #f7e7de;
+  --press-green: #2e6a4f;
+  --press-green-soft: #e3ede4;
+  --blueprint: #355c7d;
+  --blueprint-soft: #e4ecf1;
+  --focus: #1f6feb;
+
+  --neutral-50: #fffcf5;
+  --neutral-100: #f5f1e8;
+  --neutral-200: #d8d2c4;
+  --neutral-600: #4f5b56;
+  --neutral-900: #1a211f;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --shadow-level-1: 0 1px 0 rgb(26 33 31 / 8%);
+  --shadow-level-2: 0 2px 0 rgb(26 33 31 / 10%);
+  --shadow-level-3: 6px 6px 0 rgb(26 33 31 / 12%);
+
+  --ease-fast: ease-out;
+  --ease-normal: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-vermilion: var(--vermilion);
+  --color-vermilion-soft: var(--vermilion-soft);
+  --color-press-green: var(--press-green);
+  --color-press-green-soft: var(--press-green-soft);
+  --color-blueprint: var(--blueprint);
+  --color-blueprint-soft: var(--blueprint-soft);
+  --color-focus: var(--focus);
+  --color-neutral-50: var(--neutral-50);
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-600: var(--neutral-600);
+  --color-neutral-900: var(--neutral-900);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --shadow-level-1: var(--shadow-level-1);
+  --shadow-level-2: var(--shadow-level-2);
+  --shadow-level-3: var(--shadow-level-3);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--vermilion-soft);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    color: var(--ink-faint);
+  }
+}
+
+@layer components {
+  /* The cut line: the product's one memorable visual element. */
+  .cut-line {
+    height: 0;
+    border-top: 2px dashed var(--vermilion);
+    position: relative;
+  }
+
+  .cut-line::before,
+  .cut-line::after {
+    content: "";
+    position: absolute;
+    top: -7px;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--vermilion);
+    border-radius: 999px;
+    background: var(--paper);
+  }
+
+  .cut-line::before {
+    left: -6px;
+  }
+
+  .cut-line::after {
+    right: -6px;
+  }
+
+  .hairline {
+    border-top: 1px solid var(--rule);
+  }
+
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .grain {
+    background-image: radial-gradient(rgb(26 33 31 / 4%) 0.5px, transparent 0.5px);
+    background-size: 5px 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
