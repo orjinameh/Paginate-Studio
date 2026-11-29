@@ -100,17 +100,20 @@ two-page file whose footer carries the total.
 - **Bundled fixtures only.** Custom uploads, arbitrary page sizes and generic auto-splitting are not
   implemented; the split point comes from the same arithmetic the audit reports.
 
-## Screenshot
+## Screenshot and recording
 
-![Paginate Studio: the audit panel showing OVERFLOW at 1094 pt, and the two-page PDF with the footer on both pages](docs/screenshot.png)
+![Paginate Studio: the audit panel showing OVERFLOW at 1094 pt alongside the two-page rendered PDF](docs/screenshot.png)
 
-Captured from `/studio`: twelve fixed-height rows on A4, the declared-geometry audit reading
-`1094 pt required / 761.89 pt usable → OVERFLOW`, and the paginated render whose footer carries the
-total on page 2.
+The other half of the proof — the same 12 rows rendered **as authored**, before pagination — is in
+[`docs/screenshot-overflow.png`](docs/screenshot-overflow.png): the declared-geometry audit reads
+`1094 pt required / 761.89 pt usable → OVERFLOW` and the PDF visibly loses the footer and total.
+[`docs/demo.mp4`](docs/demo.mp4) is a 27-second recording of the full sequence (preflight → clipped
+render → paginated render).
 
-To reproduce the capture: `npm run dev`, open `/studio`, leave the chips on **12**, click
-**Run preflight**, then **Apply pagination**, and screenshot the page. A ~30-second screen recording
-of those same steps (`docs/demo.mp4`) satisfies the same requirement and is what the brief prefers.
+Captured from `/studio` with the line count left at **12**. To reproduce: `npm run dev`, open
+`/studio`, click **Run preflight**, then **Render this page** for the cut version or **Apply
+pagination** for the two-page version. The PDF is rendered in-process by Hyper Elements; the
+screenshots and video were captured from the real browser page, not composited.
 
 
 Built for the Hyper Elements Template Challenge (#HyperElementsTemplate).
